@@ -1,71 +1,148 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #0D1714;
-  --color-on-surface: #E6F0EB;
-  --color-on-surface-muted: #A7BBB1;
-  --color-surface-panel: #14231E;
-  --color-on-surface-panel: #E6F0EB;
-  --color-surface-hover: #1A2D26;
-  --color-outline: #233A31;
-  --color-primary: #4FBF8B;
-  --color-on-primary: #0D1714;
-  --color-primary-hover: #5FD09B;
+  /* DitCraft Brand Palette — Sampled directly from ditcraft-logo.jpg */
+  --color-surface: #0B1120;
+  --color-surface-elevated: #0F172A;
+  --color-panel: #131E33;
+  --color-outline: #1D2C47;
+  --color-outline-strong: #2A3F63;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-title: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #2FB0EA;
+  --color-primary-hover: #189AD8;
+  --color-spark: #14B484;
+
+  --color-on-surface: #F1F5F9;
+  --color-on-surface-muted: #94A3B8;
+  --color-on-surface-dim: #64748B;
+  --color-on-primary: #06131F;
+
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Figtree", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
 }
 
-body {
-  background-color: #0D1714;
-  color: #E6F0EB;
-  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
-}
-
-.text-display-responsive {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 34px;
-  line-height: 40px;
-  letter-spacing: -0.6px;
+.font-display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.4vw, 3.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   font-weight: 700;
+  text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .text-display-responsive {
-    font-size: 56px;
-    line-height: 64px;
-    letter-spacing: -1.2px;
+.font-display-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* Smooth organic brand light — zero gridlines */
+.hero-ambient {
+  background:
+    radial-gradient(720px circle at 74% 38%, rgba(47, 176, 234, 0.14), transparent 64%),
+    radial-gradient(520px circle at 18% 82%, rgba(20, 180, 132, 0.06), transparent 60%);
+}
+
+@keyframes signalFlow {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.signal-flow {
+  stroke-dasharray: 6 6;
+  animation: signalFlow 2.2s linear infinite;
+}
+
+/* Soft-scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 90ms; }
+.reveal-delay-2 { transition-delay: 180ms; }
+.reveal-delay-3 { transition-delay: 270ms; }
+.reveal-delay-4 { transition-delay: 360ms; }
+
+/* Horizontal timeline blinking / pulsing nodes */
+@keyframes nodePulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes nodeBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(47, 176, 234, 0.4);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 12px 2px rgba(47, 176, 234, 0.55);
   }
 }
 
-.text-headline-responsive {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 28px;
-  line-height: 34px;
-  letter-spacing: -0.4px;
-  font-weight: 600;
+.timeline-ring {
+  animation: nodePulse 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
 
-@media (min-width: 768px) {
-  .text-headline-responsive {
-    font-size: 36px;
-    line-height: 44px;
-    letter-spacing: -0.7px;
-  }
+.timeline-dot {
+  animation: nodeBlink 2.6s ease-in-out infinite;
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 380; }
+  to { stroke-dashoffset: 0; }
+}
+
+.chart-line-draw {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: drawLine 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .timeline-ring,
+  .timeline-dot,
+  .chart-line-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

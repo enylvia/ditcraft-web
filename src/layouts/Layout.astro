@@ -4,9 +4,51 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  canonicalPath?: string;
+  keywords?: string;
+  schemaGraph?: Record<string, unknown>[];
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  keywords = 'jasa pembuatan aplikasi web, jasa pembuatan aplikasi custom, software studio indonesia, web app by request, pengembangan aplikasi bisnis',
+  schemaGraph = [],
+} = Astro.props;
+
+const siteUrl = 'https://ditcraft.acrossthis.net';
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const ogImageUrl = `${siteUrl}/assets/ditcraft-logo.jpg`;
+
+const defaultOrgSchema = {
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: 'DitCraft',
+  url: siteUrl,
+  logo: ogImageUrl,
+  image: ogImageUrl,
+  description:
+    'Studio jasa pembuatan aplikasi web dan sistem custom by request di Indonesia.',
+  areaServed: {
+    '@type': 'Country',
+    name: 'Indonesia',
+  },
+};
+
+const defaultWebSiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: siteUrl,
+  name: 'DitCraft',
+  publisher: { '@id': `${siteUrl}/#organization` },
+  inLanguage: 'id-ID',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [defaultOrgSchema, defaultWebSiteSchema, ...schemaGraph],
+};
 ---
 
 <!doctype html>
@@ -16,9 +58,26 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="DitCraft" />
+    <meta name="theme-color" content="#0B1120" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:site_name" content="DitCraft" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="DitCraft — Jasa Pembuatan Aplikasi Web Custom" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <link rel="icon" type="image/jpeg" href="/assets/ditcraft-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,8 +85,54 @@ const { title, description } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
     <slot />
+
+    <script is:inline>
+      (() => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const els = document.querySelectorAll('.reveal');
+
+        if (reduced || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
+        );
+
+        els.forEach((el) => io.observe(el));
+
+        const heroVisual = document.querySelector('[data-soft-scroll]');
+        if (heroVisual) {
+          let ticking = false;
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (ticking) return;
+              ticking = true;
+              window.requestAnimationFrame(() => {
+                const y = Math.min(window.scrollY, 500);
+                heroVisual.style.transform = `translate3d(0, ${Math.round(y * -0.04)}px, 0)`;
+                ticking = false;
+              });
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
   </body>
 </html>

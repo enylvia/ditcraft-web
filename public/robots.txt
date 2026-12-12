@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ditcraft.acrossthis.net/sitemap.xml
