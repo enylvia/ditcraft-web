@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-900: #1e3a8a;
-}
+  --color-surface: #0D1714;
+  --color-on-surface: #E6F0EB;
+  --color-on-surface-muted: #A7BBB1;
+  --color-surface-panel: #14231E;
+  --color-on-surface-panel: #E6F0EB;
+  --color-surface-hover: #1A2D26;
+  --color-outline: #233A31;
+  --color-primary: #4FBF8B;
+  --color-on-primary: #0D1714;
+  --color-primary-hover: #5FD09B;
 
-:root {
-  --color-primary: #2563eb;
-  --color-background: #f8fafc;
-  --color-foreground: #1e293b;
-  --color-muted-fg: #475569;
-  --color-border: #e2e8f0;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -23,19 +25,41 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background-color: #0D1714;
+  color: #E6F0EB;
+  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.text-display-responsive {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
 }
 
-.hero-glow {
-  background: radial-gradient(65% 55% at 50% 0%, rgba(37, 99, 235, 0.09) 0%, rgba(248, 250, 252, 0) 100%);
+@media (min-width: 768px) {
+  .text-display-responsive {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -1.2px;
+  }
+}
+
+.text-headline-responsive {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .text-headline-responsive {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.7px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

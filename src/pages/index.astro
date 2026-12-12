@@ -5,446 +5,450 @@ const WA_NUMBER = '6285248055585';
 const waLink = (text: string) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
-const REVIEW_SUBDOMAIN = 'https://review.acrossthis.net';
+const REVIEW_DEMO_URL = 'https://review.acrossthis.net/r/?c=demo-klinik';
+const REVIEW_HOME_URL = 'https://review.acrossthis.net/';
 
-const products = [
+const requestSolutions = [
+  { quote: '"Capek kirim daftar harga satu-satu"', solution: 'Web katalog' },
+  { quote: '"Nota masih ditulis tangan"', solution: 'Pembuat nota PDF' },
+  { quote: '"Sering lupa follow-up pelanggan"', solution: 'Pengingat pelanggan' },
+  { quote: '"Mau tambah ulasan Google"', solution: 'Smart QR Review' },
+];
+
+const services = [
   {
-    badge: 'Produk Utama · Siap Pakai',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    title: 'DitCraft Review (Smart QR Review)',
-    subtitle: 'Untuk Klinik, Bengkel, Salon, Resto & Jasa Lokal',
-    description:
-      'QR meja resepsionis yang mengarahkan pelanggan puas (4–5 bintang) langsung ke kotak ulasan Google Maps, sekaligus menampung masukan 1–3 bintang secara privat ke WhatsApp manajemen.',
-    price: 'Rp 149.000',
-    priceNote: 'sekali bayar · promo 5 klien pertama',
-    highlights: [
-      'Link aktif permanen atas nama & logo usaha Anda',
-      '1-klik salin contoh kalimat ulasan agar pelanggan tidak bingung',
-      'File desain Stand QR meja kasir ukuran A5 siap cetak',
-      'Aman sesuai kebijakan Google Maps (tanpa memblokir ulasan publik)',
-    ],
-    primaryLabel: 'Coba Demo Live',
-    primaryHref: `${REVIEW_SUBDOMAIN}/r/?c=demo-klinik`,
-    secondaryLabel: 'Minta Demo Usaha Saya',
-    secondaryHref: waLink(
-      'Halo Adit DitCraft, boleh buatin contoh demo Smart QR Review gratis buat usaha saya?'
-    ),
-    featured: true,
+    name: 'Smart QR Review',
+    desc: 'Stand QR meja kasir untuk mengarahkan pelanggan puas ke ulasan Google Maps, sekaligus menampung masukan privat langsung ke WhatsApp manajemen.',
+    price: 'Rp 149.000 sekali bayar',
+    note: 'promo 5 klien pertama',
+    highlight: true,
+    demoHref: REVIEW_DEMO_URL,
   },
   {
-    badge: 'Layanan Custom',
-    badgeClass: 'bg-brand-50 text-brand-700 border-brand-200',
-    title: 'Web Katalog & Daftar Harga WA',
-    subtitle: 'Pengganti kirim foto menu/harga satu-satu di chat',
-    description:
-      'Halaman daftar layanan dan harga yang ringan dibuka di HP, terpasang rapi di profil Google Maps dan bio media sosial, dengan tombol order langsung masuk ke WhatsApp admin.',
-    price: 'Mulai Rp 249.000',
-    priceNote: 'sekali bayar · tanpa biaya bulanan',
-    highlights: [
-      'Tampilan bersih menyesuaikan warna & foto usaha Anda',
-      'Memuat daftar layanan, harga, jam buka, dan peta lokasi',
-      'Langsung terhubung ke nomor WhatsApp admin',
-    ],
-    primaryLabel: 'Diskusi via WhatsApp',
-    primaryHref: waLink(
-      'Halo Adit DitCraft, saya tertarik bikin Web Katalog & Daftar Harga untuk usaha saya.'
-    ),
-    secondaryLabel: '',
-    secondaryHref: '',
-    featured: false,
+    name: 'Web Katalog & Daftar Harga',
+    desc: 'Halaman daftar layanan, harga, dan lokasi usaha yang cepat dibuka di HP — tombol order langsung masuk ke WhatsApp admin.',
+    price: 'mulai Rp 249.000',
+    note: 'sekali bayar',
+    highlight: true,
+    demoHref: '',
   },
   {
-    badge: 'Layanan Custom',
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
-    title: 'Micro-App Operasional Ringan',
-    subtitle: 'Kalkulator Harga, Nota PDF & Pengingat Pelanggan',
-    description:
-      'Alat bantu digital praktis berbasis web untuk merapikan pekerjaan berulang admin: kalkulator estimasi harga otomatis, pembuatan nota/invoice PDF cepat, hingga pencatat jadwal follow-up.',
-    price: 'Sesuai Kebutuhan',
-    priceNote: 'lihat contoh dulu sebelum bayar',
-    highlights: [
-      'Dibuat spesifik mengikuti alur kerja usaha Anda',
-      'Cukup dibuka dari browser HP/laptop tanpa install berat',
-      'Tanpa biaya langganan per bulan yang memberatkan',
-    ],
-    primaryLabel: 'Ceritakan Kebutuhan Anda',
-    primaryHref: waLink(
-      'Halo Adit DitCraft, saya mau konsultasi pembuatan micro-app/tools ringan untuk operasional usaha.'
-    ),
-    secondaryLabel: '',
-    secondaryHref: '',
-    featured: false,
+    name: 'Aplikasi Custom',
+    desc: 'Alat bantu operasional ringan (kalkulator harga, nota PDF, pencatat jadwal follow-up) dibuat mengikuti alur kerja usaha Anda.',
+    price: 'sesuai kebutuhan',
+    note: 'lihat contoh dulu sebelum bayar',
+    highlight: false,
+    demoHref: '',
   },
 ];
 
-const steps = [
-  {
-    num: '01',
-    title: 'Kirim Info Singkat via WA',
-    desc: 'Cukup sebutkan nama usaha, kota, dan kebutuhan Anda. Tidak perlu dokumen teknis atau meeting panjang.',
-  },
-  {
-    num: '02',
-    title: 'Coba Contoh Demo Gratis',
-    desc: 'Kami buatkan contoh tampilan asli memakai nama usaha Anda supaya bisa langsung dicoba klik sendiri di HP.',
-  },
-  {
-    num: '03',
-    title: 'Revisi Sampai Pas & ACC',
-    desc: 'Sesuaikan logo, warna, nomor WhatsApp penerima, dan teks hingga benar-benar cocok dengan standar usaha Anda.',
-  },
-  {
-    num: '04',
-    title: 'Bayar Belakangan & Terima Beres',
-    desc: 'Pembayaran dilakukan setelah versi final disetujui. Tautan aktif permanen beserta file siap cetak langsung diserahkan.',
-  },
+const workflow = [
+  { num: '1.', title: 'Kirim info lewat WA', detail: 'Sebutkan nama usaha dan hal yang ingin dirapikan — tanpa meeting berbelit.' },
+  { num: '2.', title: 'Coba demo gratis', detail: 'Kami buatkan contoh aktif memakai nama usaha Anda agar bisa dicoba langsung di HP.' },
+  { num: '3.', title: 'Revisi sampai pas', detail: 'Sesuaikan logo, warna, teks, dan nomor WhatsApp penerima sampai sesuai.' },
+  { num: '4.', title: 'Bayar dan terima beres', detail: 'Pelunasan dilakukan setelah versi final disetujui, siap langsung dipakai operasional.' },
 ];
 
 const faqs = [
   {
-    q: 'Apakah ada biaya langganan bulanan atau biaya tersembunyi?',
-    a: 'Tidak ada. Untuk DitCraft Review dan Web Katalog, cukup sekali bayar di awal. Tidak ada tagihan bulanan kecuali Anda meminta penambahan domain khusus (.com / .id) milik sendiri.',
+    q: 'Ada biaya bulanan?',
+    a: 'Tidak ada, cukup sekali bayar — kecuali Anda meminta pemasangan domain khusus (.com / .id) milik sendiri.',
   },
   {
-    q: 'Apakah Smart QR Review aman terhadap kebijakan Google Maps?',
-    a: 'Aman. Halaman masukan privat kami tetap menyediakan tautan netral ke Google Maps sesuai panduan Google User-Contributed Content, sehingga tidak melanggar aturan pemblokiran ulasan.',
+    q: 'Perlu install aplikasi?',
+    a: 'Tidak, cukup dibuka langsung dari browser HP atau laptop tanpa membebani memori perangkat.',
   },
   {
-    q: 'Apakah staf atau pelanggan harus download aplikasi tambahan?',
-    a: 'Tidak perlu. Pelanggan cukup mengarahkan kamera HP biasa ke QR Code di meja kasir, dan halaman langsung terbuka ringan di browser dalam hitungan detik.',
+    q: 'Smart QR Review aman untuk Google Maps?',
+    a: 'Aman. Halaman masukan privat tetap menyediakan tautan netral ke ulasan Google Maps sesuai panduan Google.',
   },
   {
-    q: 'Bagaimana kalau saya belum cocok setelah melihat contoh demonya?',
-    a: 'Tidak masalah sama sekali dan tidak dikenakan biaya apa pun. Anda hanya membayar jika sudah melihat versi jadinya dan memutuskan untuk menggunakannya.',
+    q: 'Kalau belum cocok setelah lihat demo?',
+    a: 'Tidak perlu bayar apa pun dan tanpa komitmen.',
   },
 ];
 ---
 
 <Layout
-  title="DitCraft — Solusi Digital Praktis untuk Klinik & Bisnis Lokal"
-  description="Alat digital sekali bayar tanpa biaya bulanan untuk bisnis lokal Indonesia: Smart QR Review Google Maps, Web Katalog WA, dan Micro-App operasional."
+  title="DitCraft — Aplikasi Web & Website Kustom untuk Usaha Lokal"
+  description="Studio aplikasi web dan micro-tools kustom untuk usaha lokal Indonesia. Lihat demonya dulu, bayar kalau sudah cocok."
 >
-  <!-- ================= STICKY NAVBAR ================= -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a
-        href="#top"
-        class="flex items-center space-x-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-      >
-        <img
-          src="/assets/ditcraft-logo.jpg"
-          alt="Logo DitCraft"
-          width="36"
-          height="36"
-          class="w-9 h-9 rounded-xl object-cover border border-slate-200 shadow-xs"
-        />
-        <div class="leading-tight">
-          <span class="block text-base font-extrabold tracking-tight text-slate-900">DitCraft</span>
-          <span class="block text-[10px] font-semibold text-slate-500">Digital Craft · Bisnis Lokal</span>
-        </div>
-      </a>
+  <div class="min-h-screen flex flex-col">
 
-      <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-600" aria-label="Navigasi utama">
-        <a href="#produk" class="hover:text-brand-600 transition-colors duration-200 rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">Produk &amp; Demo</a>
-        <a href="#alur" class="hover:text-brand-600 transition-colors duration-200 rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">Cara Kerja</a>
-        <a href="#faq" class="hover:text-brand-600 transition-colors duration-200 rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">FAQ</a>
-      </nav>
-
-      <div class="flex items-center space-x-2.5">
+    <!-- 1. Header -->
+    <header class="w-full border-b border-outline bg-surface/95 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
         <a
-          href={`${REVIEW_SUBDOMAIN}/r/?c=demo-klinik`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center px-3.5 py-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+          href="#"
+          class="inline-flex items-center gap-2.5 font-headline text-[20px] leading-[28px] font-semibold text-on-surface tracking-[-0.2px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          Demo Review
+          <img
+            src="/assets/ditcraft-logo.jpg"
+            alt="Logo DitCraft"
+            width="28"
+            height="28"
+            class="w-7 h-7 rounded object-cover border border-outline"
+          />
+          <span>DitCraft</span>
         </a>
-        <a
-          href={waLink('Halo Adit DitCraft, saya mau tanya-tanya soal solusi digital untuk usaha saya.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center space-x-1.5 px-4 py-2.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm shadow-brand-600/20 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-          <span>Chat WhatsApp</span>
-        </a>
-      </div>
-    </div>
-  </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section id="top" class="hero-glow pt-14 pb-16 sm:pt-20 sm:pb-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-bold">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Solusi Digital Praktis · Sekali Bayar Tanpa Bulanan</span>
-        </div>
+        <div class="flex items-center gap-5 sm:gap-8">
+          <nav aria-label="Navigasi utama" class="hidden md:block">
+            <ul class="flex items-center gap-6">
+              <li>
+                <a href="#layanan" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors duration-150">Layanan</a>
+              </li>
+              <li>
+                <a href="#demo" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors duration-150">Demo</a>
+              </li>
+              <li>
+                <a href="#cara-kerja" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors duration-150">Cara Kerja</a>
+              </li>
+              <li>
+                <a href="#faq" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors duration-150">FAQ</a>
+              </li>
+            </ul>
+          </nav>
 
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-          Tools Digital Ringan untuk Membantu Bisnis Lokal Makin Rapi &amp; Dipercaya.
-        </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-          <strong>DitCraft</strong> merancang micro-app praktis untuk klinik, bengkel, dan usaha jasa di Indonesia. Mulai dari sistem <strong>Smart QR Review Google Maps</strong> hingga katalog harga WhatsApp — lihat contoh jadinya dulu gratis, bayar setelah ACC.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
           <a
-            href="#produk"
-            class="inline-flex items-center justify-center space-x-2 px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-brand-600/20 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
-          >
-            <span>Lihat Produk &amp; Demo</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-          <a
-            href={waLink('Halo Adit DitCraft, boleh buatin contoh demo Smart QR Review gratis buat usaha saya?')}
+            href={waLink('Halo Adit DitCraft, saya mau konsultasi pembuatan aplikasi/tools untuk usaha saya.')}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center space-x-2 px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-bold rounded-2xl shadow-xs transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            class="inline-flex items-center justify-center px-4 sm:px-6 py-2 min-h-[44px] bg-primary text-on-primary rounded font-body text-[14px] sm:text-[15px] font-semibold hover:bg-primary-hover transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
-            <span>Minta Demo Gratis via WA</span>
-          </a>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-slate-500">
-          <div class="flex items-center space-x-1.5">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
-            <span>Bayar setelah hasil disetujui</span>
-          </div>
-          <div class="flex items-center space-x-1.5">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
-            <span>Nol biaya bulanan</span>
-          </div>
-          <div class="flex items-center space-x-1.5">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
-            <span>Melayani seluruh Indonesia</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Featured Product Preview Card -->
-      <div class="lg:col-span-5">
-        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/80 p-5 sm:p-6 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div class="flex items-center space-x-2.5">
-              <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs font-extrabold text-slate-900">DitCraft Review</p>
-                <p class="text-[11px] text-slate-500">review.acrossthis.net</p>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Paling Diminati</span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-center space-y-2">
-            <p class="text-xs font-bold text-slate-800">Bagaimana pengalaman perawatan Anda hari ini?</p>
-            <div class="flex items-center justify-center space-x-1.5 text-amber-400" aria-hidden="true">
-              {[1, 2, 3, 4, 5].map(() => (
-                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-              ))}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
-              <p class="text-xs font-extrabold text-emerald-800">4–5 Bintang</p>
-              <p class="text-[11px] text-emerald-900/80 leading-relaxed">Langsung ke kotak ulasan Google Maps + tombol salin contoh teks.</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
-              <p class="text-xs font-extrabold text-amber-900">1–3 Bintang</p>
-              <p class="text-[11px] text-amber-950/80 leading-relaxed">Form masukan privat masuk ke WA owner untuk ditindaklanjuti.</p>
-            </div>
-          </div>
-
-          <a
-            href={`${REVIEW_SUBDOMAIN}/r/?c=demo-klinik`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-          >
-            <span>Coba Demo Interaktif Sekarang</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
+            Chat WhatsApp
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- ================= PRODUCTS & LIVE DEMOS ================= -->
-  <section id="produk" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Produk &amp; Layanan</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">
-          Pilih solusi yang langsung meringankan operasional usaha Anda.
-        </h2>
-      </div>
+    <main class="flex-1">
 
-      <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {products.map((item) => (
-          <article
-            class={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-shadow duration-200 ${
-              item.featured
-                ? 'bg-slate-50 border-2 border-brand-600 shadow-xl shadow-brand-600/10'
-                : 'bg-white border border-slate-200 shadow-xs hover:shadow-md'
-            }`}
-          >
-            <div class="space-y-4">
-              <span class={`inline-flex items-center px-3 py-1 rounded-full border text-[11px] font-extrabold ${item.badgeClass}`}>
-                {item.badge}
-              </span>
+      <!-- 2. Hero (two columns, responsive) -->
+      <section class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left column -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6 lg:pr-6">
+            <span class="font-mono text-[13px] text-primary tracking-tight">
+              // studio micro-tools &amp; web kustom
+            </span>
 
-              <div>
-                <h3 class="text-lg font-extrabold text-slate-900 leading-snug">{item.title}</h3>
-                <p class="text-xs font-semibold text-slate-500 mt-0.5">{item.subtitle}</p>
-              </div>
+            <h1 class="text-display-responsive text-on-surface text-balance">
+              Butuh aplikasi buat usaha Anda? Kami bikinin.
+            </h1>
 
-              <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+            <p class="font-body text-[17px] sm:text-[18px] leading-[28px] text-on-surface-muted max-w-prose text-pretty">
+              Lihat demonya dulu, bayar kalau sudah cocok. Sekali bayar tanpa biaya bulanan.
+            </p>
 
-              <div class="pt-1 pb-2 border-y border-slate-200/80">
-                <div class="text-2xl font-extrabold text-slate-900 tracking-tight">{item.price}</div>
-                <div class="text-[11px] font-semibold text-slate-500 mt-0.5">{item.priceNote}</div>
-              </div>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href={waLink('Halo Adit DitCraft, saya mau ceritakan kebutuhan aplikasi/web untuk usaha saya.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center px-6 py-2.5 min-h-[48px] bg-primary text-on-primary rounded font-body text-[15px] font-semibold hover:bg-primary-hover transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              >
+                Ceritakan kebutuhan Anda
+              </a>
+              <a
+                href={REVIEW_DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[48px] bg-surface-panel border border-outline text-on-surface rounded font-body text-[15px] font-semibold hover:bg-surface-hover transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span>Coba Demo Review</span>
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+          </div>
 
-              <ul class="space-y-2.5 text-xs text-slate-700">
-                {item.highlights.map((h) => (
-                  <li class="flex items-start space-x-2">
-                    <svg class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>{h}</span>
+          <!-- Right column: structured problem -> solution panel -->
+          <div class="lg:col-span-5">
+            <div class="bg-surface-panel border border-outline rounded p-6">
+              <ul class="divide-y divide-outline">
+                {requestSolutions.map((item, idx) => (
+                  <li class={`${idx === 0 ? 'pb-4' : idx === requestSolutions.length - 1 ? 'pt-4' : 'py-4'} flex flex-col gap-1`}>
+                    <span class="font-body text-[15px] sm:text-[16px] leading-[24px] text-on-surface-muted">{item.quote}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="font-body text-[16px] text-primary" aria-hidden="true">&rarr;</span>
+                      <span class="font-mono text-[14px] leading-[20px] text-on-surface">{item.solution}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div class="mt-6 space-y-2.5">
+      <!-- 3. Layanan (full-width rows with thin hairline dividers) -->
+      <section id="layanan" class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 border-t border-outline">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <h2 class="text-headline-responsive text-on-surface">Layanan</h2>
+          <p class="font-mono text-[13px] text-on-surface-muted">sekali bayar · tanpa langganan bulanan</p>
+        </div>
+
+        <ul class="divide-y divide-outline border-t border-b border-outline">
+          {services.map((svc) => (
+            <li class="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-baseline">
+              <div class="md:col-span-4 flex flex-col gap-1.5">
+                <span class="font-mono text-[15px] font-bold text-on-surface">{svc.name}</span>
+                {svc.demoHref && (
+                  <a
+                    href={svc.demoHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-mono text-[13px] text-primary hover:text-primary-hover transition-colors w-fit"
+                  >
+                    <span>lihat demo live</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                )}
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-[16px] leading-[24px] text-on-surface-muted max-w-prose text-pretty">
+                  {svc.desc}
+                </p>
+              </div>
+              <div class="md:col-span-3 md:text-right flex flex-col md:items-end gap-0.5">
+                <span class={`font-body text-[16px] font-medium tabular-nums ${svc.highlight ? 'text-primary' : 'text-on-surface-muted'}`}>
+                  {svc.price}
+                </span>
+                <span class="font-mono text-[12px] text-on-surface-muted">{svc.note}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 4. Proof: Live Interactive Phone Preview + CTA to subdomain -->
+      <section id="demo" class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 border-t border-outline">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Phone Frame Preview -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-start">
+            <div class="w-full max-w-[330px] bg-surface-panel border border-outline rounded-2xl p-4">
+              <!-- Phone top bar -->
+              <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-outline">
+                <div class="w-16 h-2 rounded-full bg-outline"></div>
+                <span class="font-mono text-[11px] text-on-surface-muted">review.acrossthis.net</span>
+                <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+              </div>
+
+              <!-- Interactive Mini Smart QR Review Screen -->
+              <div class="bg-surface border border-outline rounded p-4 flex flex-col gap-4 min-h-[410px]">
+                <div class="flex items-center justify-between border-b border-outline pb-3">
+                  <div>
+                    <p class="font-headline text-[15px] font-semibold text-on-surface">Klinik Gigi Sehat</p>
+                    <p class="font-mono text-[11px] text-on-surface-muted">Smart QR Review</p>
+                  </div>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-outline text-primary bg-surface-panel">Demo</span>
+                </div>
+
+                <div class="py-2 text-center space-y-2.5">
+                  <p class="font-body text-[14px] font-medium text-on-surface">Bagaimana pelayanan kami hari ini?</p>
+                  <div class="flex items-center justify-center gap-1.5" id="heroMiniStars" role="radiogroup" aria-label="Coba klik bintang">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        type="button"
+                        data-mini-star={star}
+                        class="mini-star-btn p-1.5 text-outline hover:text-primary transition-colors duration-150 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={`Coba ${star} bintang`}
+                      >
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+                      </button>
+                    ))}
+                  </div>
+                  <p id="heroMiniStatus" class="font-mono text-[11px] text-on-surface-muted">ketuk bintang 1–5 untuk uji alur</p>
+                </div>
+
+                <!-- Dynamic Preview Box -->
+                <div id="heroMiniResult" class="p-3.5 bg-surface-panel border border-outline rounded space-y-2 text-left">
+                  <p class="font-mono text-[12px] text-primary">4–5 bintang &rarr; Google Maps</p>
+                  <p class="font-body text-[13px] leading-[19px] text-on-surface-muted">
+                    Pasien puas langsung dibantu salin contoh ulasan &amp; diarahkan ke kotak bintang 5 Google Maps.
+                  </p>
+                  <div class="pt-2 border-t border-outline">
+                    <p class="font-mono text-[12px] text-on-surface">1–3 bintang &rarr; WA Manajemen</p>
+                    <p class="font-body text-[13px] leading-[19px] text-on-surface-muted mt-0.5">
+                      Masukan kurang puas diterima secara privat agar cepat ditangani.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-auto pt-2">
+                  <a
+                    href={REVIEW_DEMO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full h-10 bg-primary hover:bg-primary-hover text-on-primary rounded flex items-center justify-center font-body text-[14px] font-semibold transition-colors duration-150 cursor-pointer"
+                  >
+                    Buka Demo Penuh
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Proof Description & CTA -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-5">
+            <span class="font-mono text-[13px] text-primary">// contoh produk berjalan</span>
+            <h2 class="text-headline-responsive text-on-surface text-balance">
+              Coba langsung di HP Anda sebelum memutuskan apa pun.
+            </h2>
+            <p class="font-body text-[16px] sm:text-[18px] leading-[28px] text-on-surface-muted max-w-prose">
+              Setiap produk yang kami kerjakan bisa Anda uji dulu pakai nama usaha sendiri — ringan dibuka di browser, tanpa install aplikasi, lengkap dengan file desain QR siap cetak.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
               <a
-                href={item.primaryHref}
+                href={REVIEW_DEMO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                class={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-colors duration-200 flex items-center justify-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
-                  item.featured
-                    ? 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm'
-                    : 'bg-slate-900 hover:bg-slate-800 text-white'
-                }`}
+                class="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[48px] bg-surface-panel border border-outline text-on-surface rounded font-body text-[15px] font-semibold hover:bg-surface-hover transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span>{item.primaryLabel}</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <span>Coba demonya sendiri</span>
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
-
-              {item.secondaryLabel && (
-                <a
-                  href={item.secondaryHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition-colors duration-200 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-                >
-                  {item.secondaryLabel}
-                </a>
-              )}
+              <a
+                href={REVIEW_HOME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center px-5 py-2.5 min-h-[48px] text-on-surface-muted hover:text-on-surface font-mono text-[13px] transition-colors duration-150"
+              >
+                review.acrossthis.net &rarr;
+              </a>
             </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= WORKFLOW (ZERO RISK) ================= -->
-  <section id="alur" class="py-16 sm:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Alur Pemesanan</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">
-          Lihat jadinya dulu, bayar kalau sudah cocok.
-        </h2>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {steps.map((s) => (
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
-            <span class="inline-block text-xs font-extrabold font-mono px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-100">
-              {s.num}
-            </span>
-            <h3 class="text-sm font-extrabold text-slate-900">{s.title}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+        </div>
+      </section>
 
-  <!-- ================= FAQ ================= -->
-  <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-xl mx-auto">
-        <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Pertanyaan Umum</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">
-          Hal yang sering ditanyakan pemilik usaha.
-        </h2>
-      </div>
+      <!-- 5. Cara Kerja (numbered hairline rows) -->
+      <section id="cara-kerja" class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 border-t border-outline">
+        <div class="mb-8">
+          <h2 class="text-headline-responsive text-on-surface">Cara Kerja</h2>
+        </div>
 
-      <div class="mt-10 space-y-4">
-        {faqs.map((item) => (
-          <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-            <h3 class="text-sm font-extrabold text-slate-900">{item.q}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">{item.a}</p>
-          </div>
-        ))}
-      </div>
+        <ol class="divide-y divide-outline border-t border-b border-outline">
+          {workflow.map((step) => (
+            <li class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+              <div class="md:col-span-5 flex items-baseline gap-4">
+                <span class="font-headline text-[20px] font-semibold text-primary tabular-nums w-7 shrink-0">{step.num}</span>
+                <span class="font-body text-[18px] leading-[28px] font-medium text-on-surface">{step.title}</span>
+              </div>
+              <p class="md:col-span-7 font-body text-[15px] leading-[24px] text-on-surface-muted pl-11 md:pl-0">
+                {step.detail}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <!-- Bottom CTA -->
-      <div class="mt-12 p-7 sm:p-9 rounded-3xl bg-slate-900 text-white text-center space-y-4 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-          Mau lihat contoh tampilan atas nama usaha Anda dulu?
-        </h2>
-        <p class="text-sm text-slate-300 max-w-lg mx-auto">
-          Kirim nama usaha Anda lewat WhatsApp. Kami buatkan contoh demonya gratis supaya bisa langsung dicoba di HP tanpa komitmen.
-        </p>
-        <div class="pt-1">
+      <!-- 6. FAQ -->
+      <section id="faq" class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 border-t border-outline">
+        <div class="mb-8">
+          <h2 class="text-headline-responsive text-on-surface">FAQ</h2>
+        </div>
+
+        <dl class="divide-y divide-outline border-t border-b border-outline">
+          {faqs.map((item) => (
+            <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+              <dt class="md:col-span-5 font-headline text-[19px] sm:text-[20px] leading-[28px] font-semibold text-on-surface">{item.q}</dt>
+              <dd class="md:col-span-7 font-body text-[16px] sm:text-[18px] leading-[28px] text-on-surface-muted max-w-prose">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- 7. Closing -->
+      <section id="closing" class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-outline">
+        <div class="bg-surface-panel border border-outline rounded p-7 sm:p-10 flex flex-col items-start gap-6">
+          <h2 class="text-headline-responsive text-on-surface max-w-2xl text-balance">
+            Mau lihat contohnya pakai nama usaha Anda?
+          </h2>
+          <p class="font-body text-[16px] text-on-surface-muted max-w-xl">
+            Kirim nama usaha Anda lewat WhatsApp. Kami buatkan contoh demonya gratis tanpa komitmen.
+          </p>
           <a
-            href={waLink('Halo Adit DitCraft, boleh buatin contoh demo gratis untuk usaha saya?')}
+            href={waLink('Halo Adit DitCraft, saya mau lihat contoh demo pakai nama usaha saya.')}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center space-x-2 px-6 py-3.5 bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold rounded-2xl shadow-lg transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            class="inline-flex items-center justify-center px-6 py-2.5 min-h-[48px] bg-primary text-on-primary rounded font-body text-[15px] font-semibold hover:bg-primary-hover transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-panel"
           >
-            <span>Hubungi Adit via WhatsApp</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+            Chat WhatsApp
           </a>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="py-10 border-t border-slate-200 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="flex items-center space-x-2.5">
-        <img src="/assets/ditcraft-logo.jpg" alt="DitCraft" width="24" height="24" class="w-6 h-6 rounded-lg object-cover" />
-        <span class="font-bold text-slate-800">DitCraft</span>
-        <span>&middot; Solusi Digital Praktis untuk Bisnis Lokal</span>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-outline bg-surface">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-headline text-[20px] font-semibold text-on-surface">DitCraft</span>
+          <p class="font-body text-[14px] text-on-surface-muted">Studio aplikasi web &amp; website kustom untuk usaha lokal.</p>
+        </div>
+
+        <nav aria-label="Navigasi footer">
+          <ul class="flex flex-wrap items-center gap-6">
+            <li><a href="#layanan" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors">Layanan</a></li>
+            <li><a href="#cara-kerja" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors">Cara Kerja</a></li>
+            <li><a href="#faq" class="font-body text-[14px] font-medium text-on-surface-muted hover:text-on-surface transition-colors">FAQ</a></li>
+            <li><a href={REVIEW_HOME_URL} target="_blank" rel="noopener noreferrer" class="font-mono text-[13px] text-primary hover:text-primary-hover transition-colors">review.acrossthis.net</a></li>
+          </ul>
+        </nav>
       </div>
-      <div class="flex items-center space-x-5 font-semibold">
-        <a href={`${REVIEW_SUBDOMAIN}/r/?c=demo-klinik`} target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">DitCraft Review</a>
-        <a href={waLink('Halo DitCraft')} target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">WhatsApp (@ditcraft)</a>
-      </div>
-    </div>
-  </footer>
+    </footer>
+
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.mini-star-btn');
+    const statusEl = document.getElementById('heroMiniStatus');
+    const resultEl = document.getElementById('heroMiniResult');
+
+    function updateMiniPreview(rating: number) {
+      buttons.forEach((btn) => {
+        const val = Number(btn.dataset.miniStar || '0');
+        if (val <= rating) {
+          btn.classList.remove('text-outline');
+          btn.classList.add('text-primary');
+        } else {
+          btn.classList.add('text-outline');
+          btn.classList.remove('text-primary');
+        }
+      });
+
+      if (!statusEl || !resultEl) return;
+      if (rating >= 4) {
+        statusEl.textContent = `${rating}/5 bintang · jalur positif`;
+        resultEl.innerHTML = `
+          <p class="font-mono text-[12px] text-primary">→ Arahkan ke Google Maps Review</p>
+          <p class="font-body text-[13px] leading-[19px] text-on-surface-muted mt-1">
+            Muncul tombol langsung ke kotak tulis ulasan Google Maps + 1-klik salin contoh kalimat positif.
+          </p>
+        `;
+      } else {
+        statusEl.textContent = `${rating}/5 bintang · jalur masukan privat`;
+        resultEl.innerHTML = `
+          <p class="font-mono text-[12px] text-on-surface">→ Form Masukan Privat ke WA Manajemen</p>
+          <p class="font-body text-[13px] leading-[19px] text-on-surface-muted mt-1">
+            Pelanggan mengisi topik &amp; pesan singkat lalu langsung terkirim ke WA owner agar cepat ditangani.
+          </p>
+        `;
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.miniStar || '5');
+        updateMiniPreview(val);
+      });
+    });
+  </script>
 </Layout>
