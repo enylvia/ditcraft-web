@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('ditcraft_theme');
+          const mode = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.classList.toggle('dark', mode === 'dark');
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', mode);
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>DitCraft | Studio Pengembangan Aplikasi Web Custom Indonesia</title>
+    <meta
+      name="description"
+      content="Studio pengembangan aplikasi web custom di Indonesia untuk website bisnis, portal pelanggan, sistem internal, integrasi API, serta produk siap pakai DitCraft Review."
+    />
+    <meta
+      name="keywords"
+      content="jasa pembuatan aplikasi web, jasa pembuatan aplikasi custom, software studio indonesia, web app by request, sistem operasional custom"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="DitCraft" />
+    <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+    <link rel="canonical" href="https://ditcraft.acrossthis.net/" />
+
+    <meta property="og:site_name" content="DitCraft" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ditcraft.acrossthis.net/" />
+    <meta property="og:title" content="DitCraft | Studio Pengembangan Aplikasi Web Custom" />
+    <meta
+      property="og:description"
+      content="Aplikasi web dan sistem operasional by request untuk bisnis di Indonesia."
+    />
+    <meta property="og:image" content="https://ditcraft.acrossthis.net/assets/ditcraft-logo.jpg" />
+
+    <link rel="icon" type="image/jpeg" href="/assets/ditcraft-logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ditcraft.acrossthis.net/#organization",
+            "name": "DitCraft",
+            "url": "https://ditcraft.acrossthis.net",
+            "logo": "https://ditcraft.acrossthis.net/assets/ditcraft-logo.jpg",
+            "description": "Studio jasa pembuatan aplikasi web dan sistem custom by request di Indonesia.",
+            "areaServed": { "@type": "Country", "name": "Indonesia" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ditcraft.acrossthis.net/#website",
+            "url": "https://ditcraft.acrossthis.net",
+            "name": "DitCraft",
+            "publisher": { "@id": "https://ditcraft.acrossthis.net/#organization" },
+            "inLanguage": "id-ID"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
