@@ -138,6 +138,30 @@
   }
 }
 
+@keyframes slide-fg-parallax {
+  0% {
+    transform: translateX(22px) scale(0.985);
+  }
+  50% {
+    transform: translateX(0px) scale(1);
+  }
+  100% {
+    transform: translateX(-22px) scale(0.985);
+  }
+}
+
+@keyframes slide-bg-parallax {
+  0% {
+    transform: translateX(-24px);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(24px);
+  }
+}
+
 @layer base {
   html {
     font-size: 100%;
@@ -232,16 +256,45 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Product Carousel & Horizontal Scroll-Driven Parallax */
+.product-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+
+.product-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto !important;
+    scroll-behavior: smooth;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .product-carousel-track {
+    scroll-behavior: smooth;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .product-carousel-slide {
+      view-timeline: --product-slide inline;
+    }
+
+    .product-parallax-stage {
+      animation: slide-fg-parallax auto linear both;
+      animation-timeline: --product-slide;
+      will-change: transform;
+    }
+
+    .product-parallax-backdrop {
+      animation: slide-bg-parallax auto linear both;
+      animation-timeline: --product-slide;
+      will-change: transform;
+    }
   }
 }

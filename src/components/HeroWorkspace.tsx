@@ -91,9 +91,9 @@ export function HeroWorkspace({
             <Button
               size="lg"
               variant="outline"
-              onClick={() => onJumpToSection("#review-product")}
+              onClick={() => onJumpToSection("#produk")}
             >
-              Lihat DitCraft Review
+              Lihat Produk
             </Button>
           </div>
         </div>

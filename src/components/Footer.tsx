@@ -51,28 +51,28 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <nav
           aria-label="Tautan footer"
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-muted-foreground"
         >
           <a
             href="/#kapabilitas"
             onClick={(e) => handleLinkClick(e, "/", "#kapabilitas")}
-            className="inline-flex min-h-[44px] items-center hover:text-foreground"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 hover:text-foreground"
           >
             Kapabilitas
           </a>
           <a
             href="/#layanan"
             onClick={(e) => handleLinkClick(e, "/", "#layanan")}
-            className="inline-flex min-h-[44px] items-center hover:text-foreground"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 hover:text-foreground"
           >
             Layanan
           </a>
           <a
-            href="/#review-product"
-            onClick={(e) => handleLinkClick(e, "/", "#review-product")}
-            className="inline-flex min-h-[44px] items-center hover:text-foreground"
+            href="/#produk"
+            onClick={(e) => handleLinkClick(e, "/", "#produk")}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 hover:text-foreground"
           >
-            DitCraft Review
+            Produk
           </a>
           <a
             href="/faq"
@@ -80,14 +80,6 @@ export function Footer({ onNavigate }: FooterProps) {
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 hover:text-foreground"
           >
             FAQ
-          </a>
-          <a
-            href="https://review.acrossthis.net"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center hover:text-foreground"
-          >
-            review.acrossthis.net
           </a>
         </nav>
       </div>

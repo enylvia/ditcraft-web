@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { HeroWorkspace } from "@/components/HeroWorkspace";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { HairlineGridSection } from "@/components/HairlineGridSection";
-import { ReviewSpotlight } from "@/components/ReviewSpotlight";
+import { ProductShowcase } from "@/components/ProductShowcase";
 import { ServicesAndBrief } from "@/components/ServicesAndBrief";
 import { FaqPage } from "@/components/FaqPage";
 import { Footer } from "@/components/Footer";
@@ -133,10 +133,13 @@ export function App() {
     handleNavigate("/", "#brief");
   };
 
-  const handleSelectReviewForBrief = () => {
+  const handleSelectProjectForBrief = (
+    selectedScope: "focused" | "custom",
+    selectedNote: string
+  ) => {
     setBriefSelection({
-      scope: "focused",
-      note: "Tertarik memasang DitCraft Review (Rp 149.000 sekali bayar) lengkap dengan Stand QR A5.",
+      scope: selectedScope,
+      note: selectedNote,
       tick: Date.now(),
     });
     handleNavigate("/", "#brief");
@@ -166,7 +169,7 @@ export function App() {
             />
             <CapabilitiesSection />
             <HairlineGridSection />
-            <ReviewSpotlight onSelectReviewForBrief={handleSelectReviewForBrief} />
+            <ProductShowcase onSelectProjectForBrief={handleSelectProjectForBrief} />
             <ServicesAndBrief externalSelection={briefSelection} />
           </>
         )}

@@ -103,11 +103,11 @@ export function Navbar({
             Layanan
           </a>
           <a
-            href="/#review-product"
-            onClick={(e) => handleLinkClick(e, "/", "#review-product")}
+            href="/#produk"
+            onClick={(e) => handleLinkClick(e, "/", "#produk")}
             className="inline-flex min-h-[44px] items-center rounded-md px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            DitCraft Review
+            Produk
           </a>
           <a
             href="/faq"
@@ -131,8 +131,8 @@ export function Navbar({
             onClick={onToggleTheme}
             aria-label={
               theme === "dark"
-                ? "Ubah ke mode terang"
-                : "Ubah ke mode gelap"
+                ? "Ubah ke mode Light"
+                : "Ubah ke mode Dark"
             }
             aria-pressed={theme === "light"}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-input bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -153,7 +153,7 @@ export function Navbar({
                   <circle cx="8" cy="8" r="3" />
                   <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" />
                 </svg>
-                <span className="hidden md:inline">Terang</span>
+                <span className="hidden md:inline">Light</span>
               </>
             ) : (
               <>
@@ -170,7 +170,7 @@ export function Navbar({
                 >
                   <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5 5.8 5.8 0 1 0 13.5 9.8Z" />
                 </svg>
-                <span className="hidden md:inline">Gelap</span>
+                <span className="hidden md:inline">Dark</span>
               </>
             )}
           </button>
@@ -241,11 +241,11 @@ export function Navbar({
               Layanan
             </a>
             <a
-              href="/#review-product"
-              onClick={(e) => handleLinkClick(e, "/", "#review-product")}
+              href="/#produk"
+              onClick={(e) => handleLinkClick(e, "/", "#produk")}
               className="flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium text-foreground hover:bg-surface-elevated"
             >
-              DitCraft Review
+              Produk
             </a>
             <a
               href="/faq"
