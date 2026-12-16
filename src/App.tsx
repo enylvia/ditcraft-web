@@ -7,6 +7,7 @@ import { ProductShowcase } from "@/components/ProductShowcase";
 import { ServicesAndBrief } from "@/components/ServicesAndBrief";
 import { FaqPage } from "@/components/FaqPage";
 import { Footer } from "@/components/Footer";
+import { CompanyProfileDemoPage } from "@/components/CompanyProfileDemoPage";
 import type { StudioModule } from "@/data/modules";
 
 function normalizePath(pathname: string): string {
@@ -29,12 +30,14 @@ export function App() {
   } | null>(null);
 
   const isFaq = currentPath.startsWith("/faq");
+  const isDemoProfile = currentPath.startsWith("/demo-profil");
 
   React.useEffect(() => {
+    if (isDemoProfile) return;
     document.title = isFaq
       ? "FAQ | DitCraft Studio"
       : "DitCraft | Aplikasi Web Custom & Sistem Operasional Bisnis";
-  }, [isFaq]);
+  }, [isFaq, isDemoProfile]);
 
   React.useEffect(() => {
     const onPopState = () => {
@@ -144,6 +147,14 @@ export function App() {
     });
     handleNavigate("/", "#brief");
   };
+
+  if (isDemoProfile) {
+    return (
+      <CompanyProfileDemoPage
+        onBackToStudio={() => handleNavigate("/")}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">

@@ -56,16 +56,18 @@ const PRODUCT_ITEMS: ProductCardItem[] = [
   {
     id: "booking-portal",
     index: "03",
-    badge: "Aplikasi Terfokus",
-    priceOrType: "4 sampai 7 Hari Kerja",
-    name: "Portal Booking & Penjadwalan",
-    tagline: "Pemilihan layanan dan slot waktu terhubung ke WhatsApp PIC.",
+    badge: "Website & Katalog Siap Pakai",
+    priceOrType: "3 Pilihan Style · 4-7 Hari",
+    name: "Company Profile, Katalog & Booking WA",
+    tagline: "Etalase resmi usaha, daftar layanan, hingga form penawaran/jadwal langsung ke WhatsApp.",
     description:
-      "Klien memilih jenis layanan dan jadwal kosong secara mandiri, lengkap dengan pengingat jadwal serta ringkasan konfirmasi otomatis ke nomor WhatsApp admin.",
+      "Tersedia dalam 3 karakter desain (Corporate B2B, Clinical Clean, dan Editorial Modern). Klien tinggal memilih layanan atau jadwal kosong lalu pesan otomatis tersusun rapi ke nomor WhatsApp PIC.",
     scope: "focused",
     briefNote:
-      "Ingin membuat Portal Booking & Penjadwalan online yang terhubung ke WhatsApp admin.",
-    ctaLabel: "Ajukan Proyek Ini",
+      "Ingin membuat Website Company Profile & Katalog Layanan yang terhubung ke WhatsApp admin.",
+    ctaLabel: "Ajukan Website Ini",
+    externalUrl: "/demo-profil",
+    externalLabel: "Lihat Contoh Live",
   },
   {
     id: "wa-pdf-pipeline",
