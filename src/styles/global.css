@@ -344,3 +344,83 @@
     transform: scale(1.03);
   }
 }
+
+/* Horizontal Drag & Scroll-Driven Parallax Carousel for Company Profile Demo */
+.demo-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.demo-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes demo-slide-img-parallax {
+  0% {
+    transform: translateX(-28px) scale(1.12);
+  }
+  50% {
+    transform: translateX(0px) scale(1.08);
+  }
+  100% {
+    transform: translateX(28px) scale(1.12);
+  }
+}
+
+@keyframes demo-slide-depth {
+  0% {
+    transform: scale(0.955);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.955);
+  }
+}
+
+@keyframes demo-vertical-img-parallax {
+  0% {
+    transform: translateY(-6%) scale(1.12);
+  }
+  100% {
+    transform: translateY(6%) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-carousel-track {
+    scroll-behavior: smooth;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .demo-carousel-slide {
+      view-timeline: --demo-carousel-slide inline;
+      animation: demo-slide-depth auto linear both;
+      animation-timeline: --demo-carousel-slide;
+    }
+
+    .demo-carousel-parallax-img {
+      animation: demo-slide-img-parallax auto linear both;
+      animation-timeline: --demo-carousel-slide;
+      will-change: transform;
+    }
+
+    .demo-scroll-parallax-frame {
+      view-timeline: --demo-vframe block;
+      overflow: clip;
+    }
+
+    .demo-scroll-parallax-img {
+      animation: demo-vertical-img-parallax auto linear both;
+      animation-timeline: --demo-vframe;
+      animation-range: entry 0% exit 100%;
+      will-change: transform;
+    }
+  }
+}

@@ -93,6 +93,11 @@ function DarkExecutiveProfileView({ profile, preset, media, onBackToStudio }: St
   );
   const [activeCategory, setActiveCategory] = React.useState("Semua");
   const [openServiceId, setOpenServiceId] = React.useState<string>(preset.catalog[0]?.id || "");
+  const [spotPos, setSpotPos] = React.useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 50,
+    active: false,
+  });
 
   React.useEffect(() => {
     setActiveCategory("Semua");
@@ -280,37 +285,24 @@ function DarkExecutiveProfileView({ profile, preset, media, onBackToStudio }: St
               </p>
             </div>
 
-            {/* Asymmetric Architectural Bento Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-[#11151C] min-h-[260px]">
+            {/* Architectural Split with Scroll-Parallax Photo + Clean Hairline Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5 rounded-2xl demo-scroll-parallax-frame bg-[#11151C] aspect-[4/3]">
                 <img
                   src={media.detailSrc}
                   alt={media.detailAlt}
                   width={960}
                   height={720}
                   loading="lazy"
-                  className="w-full h-full object-cover demo-photo-lift"
+                  className="w-full h-full object-cover demo-scroll-parallax-img"
                 />
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {preset.strengths.map((item, idx) => (
-                  <div
-                    key={item.title}
-                    className={`rounded-2xl p-6 flex flex-col justify-between gap-4 border ${
-                      idx === 0
-                        ? "bg-[#090B0F] text-white border-[#090B0F]"
-                        : "bg-[#F5F6F8] text-[#0F172A] border-slate-200/80"
-                    }`}
-                  >
-                    <div className="space-y-2">
-                      <h3 className={`text-base font-bold ${idx === 0 ? "text-white" : "text-[#0F172A]"}`}>
-                        {item.title}
-                      </h3>
-                      <p className={`text-sm leading-relaxed ${idx === 0 ? "text-slate-300" : "text-slate-600"}`}>
-                        {item.detail}
-                      </p>
-                    </div>
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+                {preset.strengths.map((item) => (
+                  <div key={item.title} className="pt-5 border-t border-slate-200 space-y-2">
+                    <h3 className="text-base font-bold text-[#0F172A]">{item.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
                   </div>
                 ))}
               </div>
@@ -318,9 +310,30 @@ function DarkExecutiveProfileView({ profile, preset, media, onBackToStudio }: St
           </div>
         </section>
 
-        {/* Section 3: Sleek Dark Kinetic Interactive Services Showcase (No Boring Boxes) */}
-        <section id="layanan" className="bg-[#090B0F] text-white py-16 lg:py-24">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Section 3: Sleek Dark Kinetic Interactive Services Showcase + Cursor Spotlight */}
+        <section
+          id="layanan"
+          onPointerMove={(e) => {
+            if (e.pointerType !== "mouse") return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            setSpotPos({
+              x: ((e.clientX - rect.left) / rect.width) * 100,
+              y: ((e.clientY - rect.top) / rect.height) * 100,
+              active: true,
+            });
+          }}
+          onPointerLeave={() => setSpotPos((prev) => ({ ...prev, active: false }))}
+          className="relative bg-[#090B0F] text-white py-16 lg:py-24 overflow-hidden"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{
+              opacity: spotPos.active ? 1 : 0,
+              background: `radial-gradient(520px circle at ${spotPos.x}% ${spotPos.y}%, rgba(245, 158, 11, 0.08), transparent 65%)`,
+            }}
+          />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/15">
               <div className="space-y-2 max-w-xl">
                 <p className="text-sm font-medium text-amber-400">Layanan &amp; Kapabilitas</p>
@@ -530,8 +543,131 @@ function DarkExecutiveProfileView({ profile, preset, media, onBackToStudio }: St
   );
 }
 
+/* Interactive Hover-Parallax Photo Slide for Modern Clean Carousel */
+interface ParallaxSlideProps {
+  index: number;
+  imageSrc: string;
+  title: string;
+  category: string;
+  unitNote: string;
+  summary: string;
+  highlights: string[];
+  waHref: string;
+  slideRef: (el: HTMLElement | null) => void;
+}
+
+function ParallaxServiceSlide({
+  index,
+  imageSrc,
+  title,
+  category,
+  unitNote,
+  summary,
+  highlights,
+  waHref,
+  slideRef,
+}: ParallaxSlideProps) {
+  const [hoverShift, setHoverShift] = React.useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setHoverShift({ x: nx, y: ny, active: true });
+  };
+
+  return (
+    <article
+      ref={slideRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setHoverShift({ x: 0, y: 0, active: false })}
+      className="demo-carousel-slide group relative shrink-0 w-[84vw] sm:w-[420px] lg:w-[470px] h-[450px] sm:h-[470px] rounded-[28px] overflow-hidden bg-[#0F172A] snap-start select-none"
+    >
+      {/* Background Photo with Scroll-Driven + Mouse-Hover Parallax */}
+      <div
+        className="absolute inset-0 transition-transform duration-300 ease-out"
+        style={{
+          transform: hoverShift.active
+            ? `translate3d(${(-hoverShift.x * 10).toFixed(1)}px, ${(-hoverShift.y * 10).toFixed(1)}px, 0) scale(1.06)`
+            : "translate3d(0, 0, 0) scale(1)",
+        }}
+      >
+        <img
+          src={imageSrc}
+          alt={title}
+          width={960}
+          height={720}
+          loading={index >= 2 ? "lazy" : undefined}
+          fetchPriority={index >= 2 ? "low" : undefined}
+          draggable={false}
+          className="demo-carousel-parallax-img w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Subtle Cursor Specular Sheen on Hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: hoverShift.active ? 1 : 0,
+          background: `radial-gradient(360px circle at ${(hoverShift.x * 50 + 50).toFixed(1)}% ${(hoverShift.y * 50 + 50).toFixed(1)}%, rgba(255,255,255,0.16), transparent 60%)`,
+        }}
+      />
+
+      {/* Editorial Legibility Scrim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09111E] via-[#09111E]/72 via-48% to-[#09111E]/15"
+      />
+
+      {/* Foreground Content Layer */}
+      <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span className="px-3 py-1.5 rounded-full bg-white/92 backdrop-blur-md text-[#0F172A] text-xs font-semibold">
+            0{index + 1} · {category}
+          </span>
+          <span className="px-3 py-1.5 rounded-full bg-[#09111E]/60 backdrop-blur-md text-white text-[11px] font-medium">
+            {unitNote}
+          </span>
+        </div>
+
+        <div
+          className="space-y-3 transition-transform duration-300 ease-out"
+          style={{
+            transform: hoverShift.active ? "translate3d(0, -4px, 0)" : "translate3d(0, 0, 0)",
+          }}
+        >
+          <h3 className="text-2xl font-bold tracking-tight text-white leading-snug">{title}</h3>
+          <p className="text-sm text-slate-200 leading-relaxed line-clamp-2">{summary}</p>
+          <p className="text-xs text-sky-200/95 leading-relaxed line-clamp-1">
+            {highlights.join(" · ")}
+          </p>
+          <div className="pt-2">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-sky-50 text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition-colors"
+            >
+              <span>Tanya jadwal via WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 /* ============================================================================
- * STYLE 2: MODERN CLEAN LIGHT (Pure White + Cool Mist + Midnight Slate + Ocean Blue)
+ * STYLE 2: MODERN CLEAN LIGHT (Pure White + Cool Mist + Visual Parallax Carousel)
  * ============================================================================ */
 function ModernCleanProfileView({ profile, preset, media, onBackToStudio }: StyleViewProps) {
   const categories = React.useMemo(
@@ -539,15 +675,60 @@ function ModernCleanProfileView({ profile, preset, media, onBackToStudio }: Styl
     [preset.catalog]
   );
   const [activeCategory, setActiveCategory] = React.useState("Semua");
+  const [activeSlide, setActiveSlide] = React.useState(0);
+  const [isDragging, setIsDragging] = React.useState(false);
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const slideRefs = React.useRef<(HTMLElement | null)[]>([]);
+  const dragRef = React.useRef({ active: false, startX: 0, scrollLeft: 0 });
 
   React.useEffect(() => {
     setActiveCategory("Semua");
+    setActiveSlide(0);
   }, [preset]);
 
   const filteredCatalog =
     activeCategory === "Semua"
       ? preset.catalog
       : preset.catalog.filter((c) => c.category === activeCategory);
+
+  React.useEffect(() => {
+    setActiveSlide(0);
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: "auto" });
+    }
+  }, [activeCategory]);
+
+  const scrollToSlide = (targetIdx: number) => {
+    const count = filteredCatalog.length;
+    if (count === 0) return;
+    const wrapped = (targetIdx + count) % count;
+    const track = trackRef.current;
+    const el = slideRefs.current[wrapped];
+    if (!track || !el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({
+      left: el.offsetLeft - track.offsetLeft,
+      behavior: reduced ? "auto" : "smooth",
+    });
+    setActiveSlide(wrapped);
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const left = track.scrollLeft + track.offsetLeft;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    slideRefs.current.slice(0, filteredCatalog.length).forEach((el, idx) => {
+      if (!el) return;
+      const diff = Math.abs(el.offsetLeft - left);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = idx;
+      }
+    });
+    setActiveSlide(closestIdx);
+  };
 
   const generalWaHref = buildWhatsAppHref(
     profile.whatsapp,
@@ -683,10 +864,10 @@ function ModernCleanProfileView({ profile, preset, media, onBackToStudio }: Styl
           </dl>
         </section>
 
-        {/* Clean Structured Services Directory (Zero Cart Buttons, Zero Forms) */}
-        <section id="layanan" className="bg-white py-16 lg:py-24">
+        {/* Horizontal Visual Parallax Carousel Showcase (Zero Boring Text Cards) */}
+        <section id="layanan" className="bg-white py-16 lg:py-24 overflow-x-clip">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div className="space-y-2 max-w-xl">
                 <p className="text-sm font-semibold text-[#0369A1]">Daftar Layanan</p>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0F172A]">
@@ -694,140 +875,139 @@ function ModernCleanProfileView({ profile, preset, media, onBackToStudio }: Styl
                 </h2>
               </div>
 
-              <div
-                className="inline-flex flex-wrap gap-1 p-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/70 self-start shrink-0"
-                role="tablist"
-                aria-label="Filter layanan"
-              >
-                {categories.map((cat) => {
-                  const active = activeCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveCategory(cat)}
-                      className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                        active
-                          ? "bg-[#0F172A] text-white"
-                          : "text-slate-600 hover:text-[#0F172A]"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
+              {/* Prev / Next Carousel Controls pinned cleanly on the right */}
+              <div className="inline-flex items-center gap-2 shrink-0 self-start sm:self-end">
+                <button
+                  type="button"
+                  onClick={() => scrollToSlide(activeSlide - 1)}
+                  aria-label="Layanan sebelumnya"
+                  className="w-11 h-11 rounded-full border border-slate-300 bg-white hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] text-[#0F172A] inline-flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSlide(activeSlide + 1)}
+                  aria-label="Layanan berikutnya"
+                  className="w-11 h-11 rounded-full border border-slate-300 bg-white hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] text-[#0F172A] inline-flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
 
-            {/* Apple-Style Asymmetric Contrast Bento Services (7/5 + 5/7) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              {filteredCatalog.map((item, idx) => {
-                const isLead = idx === 0;
-                const colSpan =
-                  filteredCatalog.length === 1
-                    ? "lg:col-span-12"
-                    : idx === 0 || idx === 3
-                      ? "lg:col-span-7"
-                      : "lg:col-span-5";
+            <div
+              className="inline-flex flex-wrap gap-1 p-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/70 mb-7"
+              role="tablist"
+              aria-label="Filter layanan"
+            >
+              {categories.map((cat) => {
+                const active = activeCategory === cat;
                 return (
-                  <article
-                    key={item.id}
-                    className={`${colSpan} rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors border ${
-                      isLead
-                        ? "bg-[#0F172A] text-white border-[#0F172A]"
-                        : idx === 1
-                          ? "bg-[#F4F7FA] text-[#0F172A] border-slate-200/80"
-                          : "bg-white text-[#0F172A] border-slate-200 hover:border-slate-300"
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#0F172A] text-white"
+                        : "text-slate-600 hover:text-[#0F172A]"
                     }`}
                   >
-                    <div className="space-y-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span
-                          className={`px-3 py-1 rounded-full font-semibold ${
-                            isLead
-                              ? "bg-white/12 text-sky-300"
-                              : "bg-sky-50 text-[#0369A1]"
-                          }`}
-                        >
-                          {item.category}
-                        </span>
-                        <span className={isLead ? "text-slate-400" : "text-slate-500"}>
-                          {item.unitNote}
-                        </span>
-                      </div>
-                      <h3
-                        className={`text-xl sm:text-2xl font-bold tracking-tight leading-snug ${
-                          isLead ? "text-white" : "text-[#0F172A]"
-                        }`}
-                      >
-                        {item.title}
-                      </h3>
-                      <p
-                        className={`text-sm leading-relaxed ${
-                          isLead ? "text-slate-300" : "text-slate-600"
-                        }`}
-                      >
-                        {item.summary}
-                      </p>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {item.highlights.map((h) => (
-                          <span
-                            key={h}
-                            className={`text-xs px-3 py-1 rounded-full border ${
-                              isLead
-                                ? "bg-white/8 border-white/12 text-slate-200"
-                                : "bg-[#F8FAFC] border-slate-200 text-slate-700"
-                            }`}
-                          >
-                            {h}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div
-                      className={`pt-4 border-t ${
-                        isLead ? "border-white/12" : "border-slate-200/80"
-                      }`}
-                    >
-                      <a
-                        href={buildWhatsAppHref(
-                          profile.whatsapp,
-                          `Halo admin ${profile.name}, saya ingin tanya jadwal & info untuk: ${item.title}.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
-                          isLead
-                            ? "text-sky-300 hover:text-white"
-                            : "text-[#0369A1] hover:text-[#0F172A]"
-                        }`}
-                      >
-                        <span>Tanya jadwal &amp; estimasi via WhatsApp</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
-                    </div>
-                  </article>
+                    {cat}
+                  </button>
                 );
               })}
+            </div>
+
+            {/* Draggable Horizontal Parallax Track */}
+            <div
+              ref={trackRef}
+              onScroll={handleTrackScroll}
+              onMouseDown={(e) => {
+                if ((e.target as HTMLElement).closest("a, button")) return;
+                const track = trackRef.current;
+                if (!track) return;
+                dragRef.current = { active: true, startX: e.pageX, scrollLeft: track.scrollLeft };
+                setIsDragging(true);
+              }}
+              onMouseMove={(e) => {
+                if (!dragRef.current.active || !trackRef.current) return;
+                e.preventDefault();
+                const delta = (e.pageX - dragRef.current.startX) * 1.2;
+                trackRef.current.scrollLeft = dragRef.current.scrollLeft - delta;
+              }}
+              onMouseUp={() => {
+                dragRef.current.active = false;
+                setIsDragging(false);
+              }}
+              onMouseLeave={() => {
+                dragRef.current.active = false;
+                setIsDragging(false);
+              }}
+              role="region"
+              aria-label="Galeri layanan geser horizontal"
+              className={`demo-carousel-track pb-4 ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+            >
+              {filteredCatalog.map((item, idx) => (
+                <ParallaxServiceSlide
+                  key={item.id}
+                  index={idx}
+                  imageSrc={media.galleryImages[idx % media.galleryImages.length] || media.heroSrc}
+                  title={item.title}
+                  category={item.category}
+                  unitNote={item.unitNote}
+                  summary={item.summary}
+                  highlights={item.highlights}
+                  waHref={buildWhatsAppHref(
+                    profile.whatsapp,
+                    `Halo admin ${profile.name}, saya ingin tanya jadwal & info untuk: ${item.title}.`
+                  )}
+                  slideRef={(el) => {
+                    slideRefs.current[idx] = el;
+                  }}
+                />
+              ))}
+            </div>
+
+            {/* Carousel Progress & Slide Indicator */}
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                {filteredCatalog.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSlide(idx)}
+                    aria-label={`Lihat layanan ${idx + 1}: ${item.title}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      activeSlide === idx
+                        ? "w-8 bg-[#0369A1]"
+                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                    }`}
+                  />
+                ))}
+              </div>
+              <p className="text-xs font-medium text-slate-500 tabular-nums">
+                0{Math.min(activeSlide + 1, filteredCatalog.length)} / 0{filteredCatalog.length} · Geser atau klik panah
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Visual Standards Split Section */}
+        {/* Visual Standards Split Section (Scroll-Parallax Photo + Clean Hairline List, Zero Boxes) */}
         <section id="keunggulan" className="bg-[#F4F7FA] border-y border-slate-200/80 py-16 lg:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden bg-white border border-slate-200 aspect-[4/3]">
+              <div className="rounded-3xl demo-scroll-parallax-frame bg-white border border-slate-200 aspect-[4/3]">
                 <img
                   src={media.detailSrc}
                   alt={media.detailAlt}
                   width={960}
                   height={720}
                   loading="lazy"
-                  className="w-full h-full object-cover demo-photo-lift"
+                  className="w-full h-full object-cover demo-scroll-parallax-img"
                 />
               </div>
             </div>
@@ -840,11 +1020,11 @@ function ModernCleanProfileView({ profile, preset, media, onBackToStudio }: Styl
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
                 {preset.strengths.map((s) => (
-                  <div key={s.title} className="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-1.5">
-                    <h3 className="text-sm font-bold text-[#0F172A]">{s.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{s.detail}</p>
+                  <div key={s.title} className="pt-5 border-t border-slate-300/80 space-y-1.5">
+                    <h3 className="text-base font-bold text-[#0F172A]">{s.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{s.detail}</p>
                   </div>
                 ))}
               </div>
@@ -1034,15 +1214,15 @@ function GalleryMinimalProfileView({ profile, preset, media, onBackToStudio }: S
             </div>
           </div>
 
-          {/* Full-Width Cinematic Architectural Photograph */}
-          <div className="rounded-2xl overflow-hidden bg-neutral-100 aspect-[16/10] lg:aspect-[21/9]">
+          {/* Full-Width Cinematic Architectural Photograph with Vertical Scroll Parallax */}
+          <div className="rounded-2xl demo-scroll-parallax-frame bg-neutral-100 aspect-[16/10] lg:aspect-[21/9]">
             <img
               src={media.heroSrc}
               alt={media.heroAlt}
               width={1344}
               height={756}
               fetchPriority="high"
-              className="w-full h-full object-cover demo-photo-lift"
+              className="w-full h-full object-cover demo-scroll-parallax-img"
             />
           </div>
         </section>
@@ -1051,14 +1231,14 @@ function GalleryMinimalProfileView({ profile, preset, media, onBackToStudio }: S
         <section id="tentang" className="border-t border-neutral-200 py-16 lg:py-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden bg-neutral-100 aspect-[4/3] lg:aspect-[4/5]">
+              <div className="rounded-2xl demo-scroll-parallax-frame bg-neutral-100 aspect-[4/3] lg:aspect-[4/5]">
                 <img
                   src={media.detailSrc}
                   alt={media.detailAlt}
                   width={864}
                   height={1152}
                   loading="lazy"
-                  className="w-full h-full object-cover demo-photo-lift"
+                  className="w-full h-full object-cover demo-scroll-parallax-img"
                 />
               </div>
             </div>

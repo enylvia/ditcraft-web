@@ -535,6 +535,7 @@ export interface DemoNicheMedia {
   heroTone: "dark" | "light";
   detailSrc: string;
   detailAlt: string;
+  galleryImages: string[];
 }
 
 export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
@@ -544,6 +545,12 @@ export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
     heroTone: "dark",
     detailSrc: "/demo-assets/detail-industrial.webp",
     detailAlt: "Instrumen presisi dan katup instalasi teknis berstandar komersial",
+    galleryImages: [
+      "/demo-assets/hero-hvac.webp",
+      "/demo-assets/detail-industrial.webp",
+      "/demo-assets/hero-umum.webp",
+      "/demo-assets/gallery-clinic-consult.webp",
+    ],
   },
   apar: {
     heroSrc: "/demo-assets/hero-apar.webp",
@@ -551,6 +558,12 @@ export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
     heroTone: "dark",
     detailSrc: "/demo-assets/detail-industrial.webp",
     detailAlt: "Alat ukur tekanan dan perangkat pengujian sistem proteksi kebakaran",
+    galleryImages: [
+      "/demo-assets/hero-apar.webp",
+      "/demo-assets/detail-industrial.webp",
+      "/demo-assets/hero-umum.webp",
+      "/demo-assets/hero-hvac.webp",
+    ],
   },
   pest: {
     heroSrc: "/demo-assets/hero-pest.webp",
@@ -558,6 +571,12 @@ export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
     heroTone: "dark",
     detailSrc: "/demo-assets/detail-industrial.webp",
     detailAlt: "Perlengkapan inspeksi dan kontrol mutu sanitasi gedung",
+    galleryImages: [
+      "/demo-assets/hero-pest.webp",
+      "/demo-assets/detail-industrial.webp",
+      "/demo-assets/hero-umum.webp",
+      "/demo-assets/gallery-clinic-consult.webp",
+    ],
   },
   gigi: {
     heroSrc: "/demo-assets/hero-gigi.webp",
@@ -565,6 +584,12 @@ export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
     heroTone: "light",
     detailSrc: "/demo-assets/detail-clinical.webp",
     detailAlt: "Area tunggu klinik modern dengan pencahayaan alami yang nyaman",
+    galleryImages: [
+      "/demo-assets/hero-gigi.webp",
+      "/demo-assets/gallery-clinic-care.webp",
+      "/demo-assets/gallery-clinic-consult.webp",
+      "/demo-assets/detail-clinical.webp",
+    ],
   },
   kecantikan: {
     heroSrc: "/demo-assets/hero-kecantikan.webp",
@@ -572,6 +597,12 @@ export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
     heroTone: "light",
     detailSrc: "/demo-assets/detail-editorial.webp",
     detailAlt: "Ruang perawatan pribadi klinik kecantikan bernuansa tenang dan bersih",
+    galleryImages: [
+      "/demo-assets/hero-kecantikan.webp",
+      "/demo-assets/detail-editorial.webp",
+      "/demo-assets/gallery-clinic-care.webp",
+      "/demo-assets/gallery-clinic-consult.webp",
+    ],
   },
   umum: {
     heroSrc: "/demo-assets/hero-umum.webp",
@@ -579,6 +610,12 @@ export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
     heroTone: "dark",
     detailSrc: "/demo-assets/detail-industrial.webp",
     detailAlt: "Detail perlengkapan standar kerja profesional",
+    galleryImages: [
+      "/demo-assets/hero-umum.webp",
+      "/demo-assets/detail-industrial.webp",
+      "/demo-assets/gallery-clinic-consult.webp",
+      "/demo-assets/hero-hvac.webp",
+    ],
   },
 };
 
