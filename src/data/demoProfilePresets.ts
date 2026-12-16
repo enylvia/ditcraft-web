@@ -529,6 +529,59 @@ export function decodeDemoProfileFromSearch(search: string): DecodedDemoProfile 
   };
 }
 
+export interface DemoNicheMedia {
+  heroSrc: string;
+  heroAlt: string;
+  heroTone: "dark" | "light";
+  detailSrc: string;
+  detailAlt: string;
+}
+
+export const DEMO_NICHE_MEDIA: Record<DemoProfileNiche, DemoNicheMedia> = {
+  hvac: {
+    heroSrc: "/demo-assets/hero-hvac.webp",
+    heroAlt: "Instalasi sistem tata udara komersial dan jalur ducting bangunan modern",
+    heroTone: "dark",
+    detailSrc: "/demo-assets/detail-industrial.webp",
+    detailAlt: "Instrumen presisi dan katup instalasi teknis berstandar komersial",
+  },
+  apar: {
+    heroSrc: "/demo-assets/hero-apar.webp",
+    heroAlt: "Unit tabung APAR komersial dan instalasi hydrant di koridor gedung",
+    heroTone: "dark",
+    detailSrc: "/demo-assets/detail-industrial.webp",
+    detailAlt: "Alat ukur tekanan dan perangkat pengujian sistem proteksi kebakaran",
+  },
+  pest: {
+    heroSrc: "/demo-assets/hero-pest.webp",
+    heroAlt: "Dapur komersial dan ruang operasional higienis berstandar audit",
+    heroTone: "dark",
+    detailSrc: "/demo-assets/detail-industrial.webp",
+    detailAlt: "Perlengkapan inspeksi dan kontrol mutu sanitasi gedung",
+  },
+  gigi: {
+    heroSrc: "/demo-assets/hero-gigi.webp",
+    heroAlt: "Ruang perawatan klinik gigi modern bernuansa hangat dan tenang",
+    heroTone: "light",
+    detailSrc: "/demo-assets/detail-clinical.webp",
+    detailAlt: "Area tunggu klinik modern dengan pencahayaan alami yang nyaman",
+  },
+  kecantikan: {
+    heroSrc: "/demo-assets/hero-kecantikan.webp",
+    heroAlt: "Sudut perawatan kulit estetik dengan pencahayaan hangat dan material natural",
+    heroTone: "light",
+    detailSrc: "/demo-assets/detail-editorial.webp",
+    detailAlt: "Ruang perawatan pribadi klinik kecantikan bernuansa tenang dan bersih",
+  },
+  umum: {
+    heroSrc: "/demo-assets/hero-umum.webp",
+    heroAlt: "Arsitektur gedung perkantoran dan ruang operasional profesional",
+    heroTone: "dark",
+    detailSrc: "/demo-assets/detail-industrial.webp",
+    detailAlt: "Detail perlengkapan standar kerja profesional",
+  },
+};
+
 export function buildWhatsAppHref(phone: string, text: string): string {
   const digits = phone.replace(/\D/g, "") || "6285248055585";
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
