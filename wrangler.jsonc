@@ -1,13 +1,23 @@
 {
   "name": "ditcraft-web",
-  "compatibility_date": "2026-12-15",
+  "compatibility_date": "2026-12-16",
+  "main": "./worker/index.ts",
+  "upload_source_maps": true,
   "build": {
     "command": "npm run build"
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
+  "kv_namespaces": [
+    {
+      "binding": "DEMO_LINKS",
+      "id": "a2ca3840d9b34c53a9c16a50ef6bd6bd"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

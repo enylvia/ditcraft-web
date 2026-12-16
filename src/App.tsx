@@ -30,7 +30,7 @@ export function App() {
   } | null>(null);
 
   const isFaq = currentPath.startsWith("/faq");
-  const isDemoProfile = currentPath.startsWith("/demo-profil");
+  const isDemoProfile = currentPath.startsWith("/demo-profil") || currentPath.startsWith("/p/");
 
   React.useEffect(() => {
     if (isDemoProfile) return;

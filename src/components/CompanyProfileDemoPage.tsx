@@ -4,6 +4,7 @@ import {
   DEMO_NICHE_PRESETS,
   buildWhatsAppHref,
   decodeDemoProfileFromSearch,
+  normalizeDemoProfilePayload,
   type DecodedDemoProfile,
   type DemoNicheMedia,
   type DemoNichePreset,
@@ -11,6 +12,11 @@ import {
 
 interface CompanyProfileDemoPageProps {
   onBackToStudio: () => void;
+}
+
+function extractShortSlug(pathname: string): string {
+  const match = /^\/p\/([^/]+)\/?$/.exec(pathname.trim());
+  return match ? decodeURIComponent(match[1]) : "";
 }
 
 function getInitials(name: string): string {
@@ -30,21 +36,113 @@ function buildMapsSearchHref(profile: DecodedDemoProfile): string {
 }
 
 export function CompanyProfileDemoPage({ onBackToStudio }: CompanyProfileDemoPageProps) {
-  const [searchKey, setSearchKey] = React.useState(() => window.location.search);
+  const [locState, setLocState] = React.useState(() => ({
+    pathname: window.location.pathname,
+    search: window.location.search,
+  }));
 
   React.useEffect(() => {
-    const onPop = () => setSearchKey(window.location.search);
+    const onPop = () =>
+      setLocState({
+        pathname: window.location.pathname,
+        search: window.location.search,
+      });
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const profile = React.useMemo(() => decodeDemoProfileFromSearch(searchKey), [searchKey]);
-  const preset = DEMO_NICHE_PRESETS[profile.niche];
-  const media = DEMO_NICHE_MEDIA[profile.niche];
+  const shortSlug = React.useMemo(() => extractShortSlug(locState.pathname), [locState.pathname]);
+  const [remoteState, setRemoteState] = React.useState<{
+    status: "idle" | "loading" | "ready" | "not_found";
+    profile: DecodedDemoProfile | null;
+  }>(() => ({
+    status: shortSlug ? "loading" : "idle",
+    profile: null,
+  }));
 
   React.useEffect(() => {
-    document.title = `${profile.name} | ${preset.sectorTag}`;
-  }, [profile.name, preset.sectorTag]);
+    if (!shortSlug) {
+      setRemoteState({ status: "idle", profile: null });
+      return;
+    }
+
+    const ctrl = new AbortController();
+    setRemoteState({ status: "loading", profile: null });
+
+    fetch(`/api/demo/p/${encodeURIComponent(shortSlug)}`, { signal: ctrl.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as { payload?: Record<string, unknown> };
+        if (!data || !data.payload || typeof data.payload !== "object") {
+          throw new Error("Invalid record");
+        }
+        setRemoteState({
+          status: "ready",
+          profile: normalizeDemoProfilePayload(data.payload, locState.search),
+        });
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setRemoteState({ status: "not_found", profile: null });
+      });
+
+    return () => ctrl.abort();
+  }, [shortSlug, locState.search]);
+
+  const queryProfile = React.useMemo(
+    () => decodeDemoProfileFromSearch(locState.search),
+    [locState.search]
+  );
+
+  const profile = shortSlug ? remoteState.profile : queryProfile;
+  const preset = profile ? DEMO_NICHE_PRESETS[profile.niche] : null;
+  const media = profile ? DEMO_NICHE_MEDIA[profile.niche] : null;
+
+  React.useEffect(() => {
+    if (profile && preset) {
+      document.title = `${profile.name} | ${preset.sectorTag}`;
+    } else if (remoteState.status === "not_found") {
+      document.title = "Halaman Demo Tidak Ditemukan | DitCraft";
+    }
+  }, [profile, preset, remoteState.status]);
+
+  if (shortSlug && remoteState.status === "loading") {
+    return (
+      <div className="min-h-screen bg-[#090B0F] text-white flex items-center justify-center p-6 font-sans">
+        <div className="text-center space-y-2">
+          <div className="w-8 h-8 mx-auto rounded-full border-2 border-white/20 border-t-white animate-spin" />
+          <p className="text-xs text-slate-400">Memuat pratinjau profil usaha...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (shortSlug && (remoteState.status === "not_found" || !profile || !preset || !media)) {
+    return (
+      <div className="min-h-screen bg-white text-[#0F172A] flex items-center justify-center p-6 font-sans">
+        <div className="max-w-md text-center space-y-4">
+          <p className="text-sm font-semibold text-amber-700">Tautan Demo Tidak Ditemukan</p>
+          <h1 className="text-2xl font-bold tracking-tight">Halaman pratinjau tidak tersedia</h1>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Pastikan tautan yang dibuka sudah benar atau minta tautan pratinjau terbaru kepada tim DitCraft.
+          </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onBackToStudio}
+              className="min-h-[44px] px-5 py-2.5 rounded-md bg-[#090B0F] hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              Kembali ke DitCraft
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!profile || !preset || !media) {
+    return null;
+  }
 
   if (profile.style === "clinical") {
     return (

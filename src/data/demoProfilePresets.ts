@@ -463,28 +463,13 @@ export const DEMO_NICHE_PRESETS: Record<DemoProfileNiche, DemoNichePreset> = {
   },
 };
 
-export function decodeDemoProfileFromSearch(search: string): DecodedDemoProfile {
+export function normalizeDemoProfilePayload(
+  parsed: Record<string, unknown>,
+  search = ""
+): DecodedDemoProfile {
   const params = new URLSearchParams(search);
-  const rawD = params.get("d");
   const styleOverride = params.get("s");
   const catOverride = params.get("cat");
-
-  let parsed: Record<string, unknown> = {};
-  if (rawD) {
-    try {
-      const clean = rawD.trim().replace(/-/g, "+").replace(/_/g, "/");
-      const pad = "=".repeat((4 - (clean.length % 4)) % 4);
-      const bin = atob(clean + pad);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const decoded = JSON.parse(new TextDecoder("utf-8").decode(bytes));
-      if (decoded && typeof decoded === "object") {
-        parsed = decoded as Record<string, unknown>;
-      }
-    } catch {
-      parsed = {};
-    }
-  }
 
   const rawNiche = String(catOverride || parsed.cat || "hvac").toLowerCase().trim();
   const niche: DemoProfileNiche =
@@ -527,6 +512,30 @@ export function decodeDemoProfileFromSearch(search: string): DecodedDemoProfile 
     rating: Number.isFinite(ratingNum) && ratingNum > 0 && ratingNum <= 5 ? ratingNum : 0,
     reviews: Number.isFinite(reviewsNum) && reviewsNum > 0 ? Math.round(reviewsNum) : 0,
   };
+}
+
+export function decodeDemoProfileFromSearch(search: string): DecodedDemoProfile {
+  const params = new URLSearchParams(search);
+  const rawD = params.get("d");
+
+  let parsed: Record<string, unknown> = {};
+  if (rawD) {
+    try {
+      const clean = rawD.trim().replace(/-/g, "+").replace(/_/g, "/");
+      const pad = "=".repeat((4 - (clean.length % 4)) % 4);
+      const bin = atob(clean + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const decoded = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      if (decoded && typeof decoded === "object") {
+        parsed = decoded as Record<string, unknown>;
+      }
+    } catch {
+      parsed = {};
+    }
+  }
+
+  return normalizeDemoProfilePayload(parsed, search);
 }
 
 export interface DemoNicheMedia {
