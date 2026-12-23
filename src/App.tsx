@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Navbar } from "@/components/Navbar";
 import { HeroWorkspace } from "@/components/HeroWorkspace";
+import { TrustedClientsSection } from "@/components/TrustedClientsSection";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { HairlineGridSection } from "@/components/HairlineGridSection";
 import { ProductShowcase } from "@/components/ProductShowcase";
@@ -178,6 +179,7 @@ export function App() {
               onSelectModuleForBrief={handleSelectModuleForBrief}
               onJumpToSection={(hash) => handleNavigate("/", hash)}
             />
+            <TrustedClientsSection />
             <CapabilitiesSection />
             <HairlineGridSection />
             <ProductShowcase onSelectProjectForBrief={handleSelectProjectForBrief} />
